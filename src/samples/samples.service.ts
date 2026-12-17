@@ -123,9 +123,14 @@ export class SamplesService implements OnModuleInit {
     const index = this.findSampleIndexOrFail(id);
     const existingSample = this.samples[index];
 
+    // Un campo enviado como `null` se ignora para no borrar datos obligatorios.
+    const changes = Object.fromEntries(
+      Object.entries(updateSampleDto).filter(([, value]) => value != null),
+    ) as UpdateSampleDto;
+
     const updatedSample: Sample = {
       ...existingSample,
-      ...updateSampleDto,
+      ...changes,
       title: updateSampleDto.title?.trim() ?? existingSample.title,
       description:
         updateSampleDto.description?.trim() ?? existingSample.description,
