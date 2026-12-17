@@ -13,6 +13,14 @@ npm run start:dev
 
 El servidor escucha en `http://localhost:3000` (variable `PORT` para cambiarlo). Los datos se guardan en `data/samples.json`.
 
+## Interfaz web
+
+`@nestjs/serve-static` (configurado en `src/app.module.ts`) sirve la carpeta `public/` desde el mismo servidor. Con la app corriendo, abre `http://localhost:3000/` para listar, filtrar, crear, editar y eliminar muestras usando la API REST.
+
+- `public/index.html`: estructura de la página.
+- `public/css/styles.css`: estilos.
+- `public/js/`: módulos ES (`constants.js`, `api.js`, `ui.js`, `form.js`, `main.js`).
+
 ## Valores permitidos
 
 | Campo | REST | GraphQL |
