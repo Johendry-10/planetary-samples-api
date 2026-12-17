@@ -1,7 +1,11 @@
 // src/app.module.ts
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { GraphQLModule } from '@nestjs/graphql';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
+import { GraphqlRequestErrorsPlugin } from './common/plugins/graphql-request-errors.plugin';
 import { SamplesModule } from './samples/samples.module';
 
 /**
@@ -18,6 +22,12 @@ import { SamplesModule } from './samples/samples.module';
       includeStacktraceInErrorResponses: false,
     }),
     SamplesModule,
+  ],
+  providers: [
+    // Aspectos globales: se aplican a REST y GraphQL.
+    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    GraphqlRequestErrorsPlugin,
   ],
 })
 export class AppModule {}
