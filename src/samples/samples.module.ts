@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { SamplesResolver } from './graphql/samples.resolver';
 import { SamplesController } from './samples.controller';
 import { SamplesService } from './samples.service';
 
@@ -8,7 +9,7 @@ import { SamplesService } from './samples.service';
  */
 @Module({
   controllers: [SamplesController],
-  providers: [SamplesService],
+  providers: [SamplesService, SamplesResolver],
   exports: [SamplesService],
 })
 export class SamplesModule {}

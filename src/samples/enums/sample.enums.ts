@@ -1,3 +1,5 @@
+import { registerEnumType } from '@nestjs/graphql';
+
 /**
  * Estados posibles en el ciclo de vida de una muestra planetaria.
  */
@@ -26,3 +28,17 @@ export enum ExplorationSector {
   ALPHA_SUBSOIL = 'Subsuelo Alpha',
   ABYSSAL_ZONE = 'Zona Abisal',
 }
+
+// Los enums se registran para exponerlos como tipos del esquema GraphQL.
+registerEnumType(SampleStatus, {
+  name: 'SampleStatus',
+  description: 'Estado actual de la muestra.',
+});
+registerEnumType(SampleProperty, {
+  name: 'SampleProperty',
+  description: 'Propiedad detectada en la muestra.',
+});
+registerEnumType(ExplorationSector, {
+  name: 'ExplorationSector',
+  description: 'Sector o bioma de exploración.',
+});
