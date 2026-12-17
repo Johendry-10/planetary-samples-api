@@ -50,7 +50,9 @@ export class SamplesController {
    * @returns La muestra solicitada.
    */
   @Get(':id')
-  findOne(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string): Sample {
+  findOne(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ): Sample {
     return this.samplesService.findOne(id);
   }
 
