@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Muestras Planetarias</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Catálogo de Muestras Planetarias</h1>
+      <p>Registro de muestras geológicas y anomalías biológicas</p>
+
+      <div class="protocol-bar">
+        <span class="protocol-label">API activa:</span>
+        <div
+          id="protocol-switch"
+          class="protocol-switch"
+          role="group"
+          aria-label="Seleccionar protocolo de API"
+        >
+          <button
+            type="button"
+            class="protocol-btn is-active"
+            data-protocol="rest"
+            aria-pressed="true"
+          >
+            REST
+          </button>
+          <button
+            type="button"
+            class="protocol-btn"
+            data-protocol="graphql"
+            aria-pressed="false"
+          >
+            GraphQL
+          </button>
+        </div>
+        <a
+          class="btn btn-link"
+          href="/graphql"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir GraphiQL ↗
+        </a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Registrar muestra</h2>
+        <form id="sample-form" novalidate>
+          <input type="hidden" name="id" />
+
+          <label for="title">Título</label>
+          <input id="title" name="title" type="text" minlength="3" maxlength="100" required />
+
+          <label for="description">Descripción</label>
+          <textarea id="description" name="description" maxlength="500" rows="3" required></textarea>
+
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector" required></select>
+
+          <label for="status">Estado</label>
+          <select id="status" name="status"></select>
+
+          <fieldset>
+            <legend>Propiedades</legend>
+            <div id="properties" class="checkbox-group"></div>
+          </fieldset>
+
+          <label for="collectedAt">Fecha de recolección</label>
+          <input id="collectedAt" name="collectedAt" type="datetime-local" />
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Guardar</button>
+            <button type="button" class="btn" id="cancel-btn" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-header">
+          <h2 id="list-title">Muestras registradas</h2>
+          <span id="sample-count" class="badge">0</span>
+        </div>
+
+        <form id="filters" class="filters">
+          <select name="sector" aria-label="Filtrar por sector"></select>
+          <select name="status" aria-label="Filtrar por estado"></select>
+          <button type="reset" class="btn">Limpiar</button>
+        </form>
+
+        <ul id="sample-list" class="sample-list"></ul>
+        <p id="empty-state" class="empty" hidden>No hay muestras que coincidan.</p>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
