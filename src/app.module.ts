@@ -15,6 +15,11 @@ import { SamplesModule } from './samples/samples.module';
  */
 @Module({
   imports: [
+    // Sirve la interfaz web en `/` y sus assets (`/css`, `/js`) sin interceptar `/samples` ni `/graphql`.
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), 'public'),
+      renderPath: '/',
+    }),
     // Enfoque "code first": el esquema se genera a partir de los decoradores.
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
@@ -22,11 +27,6 @@ import { SamplesModule } from './samples/samples.module';
       sortSchema: true,
       graphiql: true,
       includeStacktraceInErrorResponses: false,
-    }),
-    // Interfaz web servida desde /public en el mismo servidor.
-    ServeStaticModule.forRoot({
-      rootPath: join(process.cwd(), 'public'),
-      exclude: ['/samples{/*path}', '/graphql{/*path}'],
     }),
     SamplesModule,
   ],
