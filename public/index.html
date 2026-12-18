@@ -11,6 +11,41 @@
     <header class="app-header">
       <h1>Catálogo de Muestras Planetarias</h1>
       <p>Registro de muestras geológicas y anomalías biológicas</p>
+
+      <div class="protocol-bar">
+        <span class="protocol-label">API activa:</span>
+        <div
+          id="protocol-switch"
+          class="protocol-switch"
+          role="group"
+          aria-label="Seleccionar protocolo de API"
+        >
+          <button
+            type="button"
+            class="protocol-btn is-active"
+            data-protocol="rest"
+            aria-pressed="true"
+          >
+            REST
+          </button>
+          <button
+            type="button"
+            class="protocol-btn"
+            data-protocol="graphql"
+            aria-pressed="false"
+          >
+            GraphQL
+          </button>
+        </div>
+        <a
+          class="btn btn-link"
+          href="/graphql"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir GraphiQL ↗
+        </a>
+      </div>
     </header>
 
     <main class="layout">

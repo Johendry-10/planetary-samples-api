@@ -2,7 +2,11 @@ import { PROPERTIES, SECTORS, STATUSES } from './constants.js';
 import { fillSelect } from './ui.js';
 
 /**
- * Controla el formulario de alta/edición de muestras.
+ * Inicializa y controla el formulario de registro y edición de muestras.
+ *
+ * @param {HTMLFormElement} form - Elemento `<form>` del DOM.
+ * @param {{ onSubmit: (id: string | null, data: Record<string, unknown>) => Promise<boolean> }} callbacks - Manejadores de eventos del formulario.
+ * @returns {{ edit: (sample: Record<string, unknown>) => void, reset: () => void, getEditingId: () => string | null }} API de control del formulario.
  */
 export function createSampleForm(form, { onSubmit }) {
   const submitBtn = form.querySelector('#submit-btn');
@@ -19,6 +23,11 @@ export function createSampleForm(form, { onSubmit }) {
       </label>`,
   ).join('');
 
+  /**
+   * Extrae y normaliza los valores actuales del formulario.
+   *
+   * @returns {Record<string, unknown>} Datos listos para enviarse a la API.
+   */
   function readData() {
     const data = {
       title: form.elements.title.value.trim(),
@@ -35,6 +44,9 @@ export function createSampleForm(form, { onSubmit }) {
     return data;
   }
 
+  /**
+   * Restablece el formulario al modo de creación de una nueva muestra.
+   */
   function reset() {
     form.reset();
     form.elements.id.value = '';
@@ -43,6 +55,11 @@ export function createSampleForm(form, { onSubmit }) {
     cancelBtn.hidden = true;
   }
 
+  /**
+   * Carga los datos de una muestra existente para editarla en el formulario.
+   *
+   * @param {Record<string, unknown>} sample - Muestra seleccionada para edición.
+   */
   function edit(sample) {
     form.elements.id.value = sample.id;
     form.elements.title.value = sample.title;
@@ -59,11 +76,20 @@ export function createSampleForm(form, { onSubmit }) {
     form.scrollIntoView({ behavior: 'smooth' });
   }
 
+  /**
+   * Devuelve el UUID de la muestra actualmente en edición, o `null` si está en modo creación.
+   *
+   * @returns {string | null} ID en edición o `null`.
+   */
+  function getEditingId() {
+    return form.elements.id.value || null;
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     submitBtn.disabled = true;
     try {
-      const saved = await onSubmit(form.elements.id.value || null, readData());
+      const saved = await onSubmit(getEditingId(), readData());
       if (saved) reset();
     } finally {
       submitBtn.disabled = false;
@@ -71,9 +97,15 @@ export function createSampleForm(form, { onSubmit }) {
   });
   cancelBtn.addEventListener('click', reset);
 
-  return { edit, reset };
+  return { edit, reset, getEditingId };
 }
 
+/**
+ * Convierte una fecha ISO 8601 al formato requerido por `<input type="datetime-local">`.
+ *
+ * @param {string} isoDate - Fecha en formato ISO 8601.
+ * @returns {string} Cadena `YYYY-MM-DDTHH:mm` en hora local, o cadena vacía si es inválida.
+ */
 function toLocalInput(isoDate) {
   const date = new Date(isoDate);
   if (Number.isNaN(date.getTime())) return '';
