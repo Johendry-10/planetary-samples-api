@@ -3,6 +3,8 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { GraphQLModule } from '@nestjs/graphql';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'node:path';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { GraphqlRequestErrorsPlugin } from './common/plugins/graphql-request-errors.plugin';
@@ -20,6 +22,11 @@ import { SamplesModule } from './samples/samples.module';
       sortSchema: true,
       graphiql: true,
       includeStacktraceInErrorResponses: false,
+    }),
+    // Interfaz web servida desde /public en el mismo servidor.
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), 'public'),
+      exclude: ['/samples{/*path}', '/graphql{/*path}'],
     }),
     SamplesModule,
   ],
